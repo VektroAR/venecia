@@ -1,19 +1,21 @@
 /*
   LA CARTA DE VENECIA
   Es el único archivo que hay que tocar para cambiar platos, precios o datos del local.
-
-  ATENCIÓN: es una carta de muestra. Productos y precios son de ejemplo, hasta tener la carta real.
-  Cuando esté cargada la verdadera: cambiar "deMuestra" a false y desaparecen los avisos.
+  Productos y precios: los de la carta digital anterior de Venecia, leída el 26/12/2026.
 
   Cada producto:   ["Nombre", precio, "descripción", "marcas"]
-  Con dos tamaños: la sección lleva  tamanos: ["Chica", "Grande"]  y el precio es [chico, grande].
-  Marcas:          v = sin carne ni pescado     c = para compartir
+  Un texto suelto: es un subtítulo dentro de la sección.
+  Con dos tamaños: la sección lleva  tamanos: ["Media", "Entera"]  y el precio es [media, entera].
+                   Si un tamaño no existe se pone null. Si no hay precio publicado, "consultar".
+  Marcas:          v = sin carne ni pescado (solo en Comidas)     p = promo o combo
   Colores:         blanco, amarillo, negro o rojo. La foto está preparada para ese color.
 */
 
 const LOCAL = {
-  deMuestra: true,
   mostrarPrecios: true,
+  /* Aclaración del pie. Vacío = no se muestra. */
+  origen: "Productos y precios según la carta digital anterior de Venecia.",
+  paraLlevar: "Para llevar, 10% de descuento.",
   direccion: "Libertad 193",
   galeria: "Galería Patio Teo Lau",
   localidad: "Santa Rosa de Calamuchita, Córdoba",
@@ -29,279 +31,309 @@ const LOCAL = {
 
 const CARTA = [
   {
-    id: "desayunos", nombre: "Desayunos y meriendas", corto: "Desayunos", color: "blanco", foto: "medialuna",
-    texto: "Café, panadería y tostados",
+    id: "desayunos", nombre: "Desayunos", color: "blanco", foto: "desayuno",
+    texto: "Meriendas y café",
     secciones: [
       {
-        id: "completos", nombre: "Desayunos completos", titulo: ["Desayunos", "completos"], color: "blanco", foto: "medialuna",
-        nota: "Se sirven también a la tarde. Incluyen una infusión a elección.",
-        productos: [
-          ["Clásico", 7800, "Infusión con dos medialunas o dos criollos", "v"],
-          ["Venecia", 14900, "Infusión, exprimido de naranja, tostadas de pan casero, huevos revueltos, jamón y queso, y una porción de torta"],
-          ["De campo", 11900, "Infusión, tostadas de pan casero, manteca, dulce de leche, mermelada y queso crema, con exprimido de naranja", "v"],
-          ["Americano", 15500, "Infusión, huevos revueltos, panceta, tostadas, queso crema y exprimido de naranja"],
-          ["Liviano", 11500, "Infusión, yogur natural con granola, frutas de estación y miel", "v"],
-          ["De palta", 13500, "Infusión, tostada de pan de masa madre con palta, huevo poché y semillas", "v"],
-          ["Infantil", 7900, "Chocolatada, tostado de jamón y queso, y una fruta"],
-          ["Bandeja para dos", 26900, "Dos infusiones, dos exprimidos, tostado, medialunas, tostadas con dulces y torta a elección", "c"]
-        ]
-      },
-      {
-        id: "cafeteria", nombre: "Cafetería", titulo: ["Cafetería"], color: "amarillo", foto: "taza-m",
-        nota: "Todos los cafés pueden pedirse descafeinados.",
-        productos: [
-          ["Café", 3200, "Expreso, en pocillo", "v"],
-          ["Cortado", 3400, "Expreso con un toque de leche", "v"],
-          ["Café doble", 4400, "", "v"],
-          ["Café con leche", 4600, "En taza grande", "v"],
-          ["Lágrima", 3400, "Leche con un toque de café", "v"],
-          ["Capuchino", 5600, "Café, leche espumada, cacao y canela", "v"],
-          ["Capuchino Venecia", 6900, "Con crema, chocolate rallado y dulce de leche", "v"],
-          ["Mocaccino", 6400, "Expreso, chocolate y leche espumada", "v"],
-          ["Submarino", 6200, "Leche caliente con barra de chocolate", "v"],
-          ["Chocolate caliente", 6900, "Espeso, con crema batida", "v"],
-          ["Té en hebras", 3900, "Negro, verde, manzanilla, boldo o frutos rojos", "v"],
-          ["Mate cocido", 3200, "Solo o con leche", "v"],
-          ["Café frío", 5900, "Expreso, leche y hielo", "v"]
-        ]
-      },
-      {
-        id: "tostados", nombre: "Tostados y panadería", titulo: ["Tostados", "y panadería"], color: "blanco", foto: "tostado",
+        id: "combos", nombre: "Desayunos y meriendas", titulo: ["Desayunos", "y meriendas"], color: "blanco", foto: "desayuno",
         nota: "",
         productos: [
-          ["Tostado de miga", 9200, "Jamón cocido y queso, en pan de miga. Cuatro triángulos"],
-          ["Tostado en pan casero", 9900, "Jamón cocido, queso y tomate"],
-          ["Tostado de crudo y rúcula", 11900, "Jamón crudo, queso, rúcula y aceite de oliva"],
-          ["Tostado vegetariano", 9900, "Queso, tomate, berenjenas asadas y albahaca", "v"],
-          ["Tostadas de pan casero", 4900, "Con manteca, dulce de leche o mermelada", "v"],
-          ["Medialuna", 1900, "De manteca, dulce", "v"],
-          ["Medialuna con jamón y queso", 3900, ""],
-          ["Criollo", 1500, "Hojaldrado", "v"],
-          ["Scon de queso", 3200, "Tibio", "v"],
-          ["Alfajor de maicena", 3300, "Con dulce de leche y coco", "v"],
-          ["Budín de limón", 3900, "Porción, glaseado", "v"]
+          ["Desayuno o merienda Venecia", 6400, "Combo J, la especialidad. Café solo o con leche, budín con nuez, pionono con dulce de leche, medialuna, 2 bizcochos, 5 rodajas de pan tostado, manteca y dulce en cazuela", "p"],
+          ["Cortado jarrito y medialuna", 3500, "Combo A", "p"],
+          ["Café con leche y medialuna", 4300, "Combo B", "p"],
+          ["Café, pan negro, queso crema y mermelada", 6400, "Combo C, con café solo o con leche", "p"],
+          ["Café, pan casero, manteca y miel", 6400, "Combo D, con café solo o con leche", "p"],
+          ["Copa de yogur, fruta y granola", 5000, "Combo E", "p"],
+          ["Copa de yogur y copos de maíz", 4100, "Combo F", "p"],
+          ["Café y pan casero con bondiola, salame milán, queso y manteca", 6700, "Combo G, con café solo o con leche", "p"],
+          ["Café y tostada con huevo, panceta y queso", 6400, "Combo H, con café solo o con leche", "p"],
+          ["Café, budín con nueces y pionono con dulce de leche", 5000, "Combo I, con café solo o con leche", "p"],
+          ["Café, omelette, panceta, queso y pan casero", 6700, "Combo K, con café solo o con leche", "p"],
+          ["Cortado jarrito y 2 bizcochos", 3500, "Combo L", "p"],
+          ["Café y 2 bizcochos", 4100, "Combo M, con café solo o con leche", "p"],
+          ["Café, huevo revuelto con panceta y tostadas", 6700, "Combo N, con café solo o con leche", "p"],
+          ["Café y 2 porciones de pizza especial", 6700, "Combo O, con café solo o con leche", "p"]
+        ]
+      },
+      {
+        id: "cafeteria", nombre: "Cafetería", titulo: ["Cafetería"], color: "negro", foto: "cafe",
+        nota: "",
+        productos: [
+          ["Café", 2300],
+          ["Café jarrito", 2600],
+          ["Café doble", 2800],
+          ["Café con leche", 3500],
+          ["Café cortado", 2300],
+          ["Café cortado jarrito", 2600],
+          ["Café cappuccino", 3700, "Con o sin alcohol"],
+          ["Submarino", 4100],
+          ["Té", 2300],
+          ["Té con leche", 2600],
+          ["Mate cocido con leche", 2600],
+          ["Chocolatada", 2800, "Fría o caliente"]
+        ]
+      },
+      {
+        id: "panes", nombre: "Medialunas y panes", titulo: ["Medialunas", "y panes"], color: "blanco", foto: "medialuna",
+        nota: "",
+        productos: [
+          ["Medialuna dulce", 1300],
+          ["Medialuna salada", 1300],
+          ["Mafalda", 2000, "Medialuna con jamón y queso"],
+          ["Mafalda Venecia", 3500, "Con manteca, bondiola y queso"],
+          ["Bizcocho", 1000],
+          ["Tostada o pan", 1100, "4 rodajas"],
+          ["Pan negro", 1100, "2 rodajas"],
+          ["Pan casero", 1100, "2 rodajas"],
+          ["Pan casero con bondiola", 3600, "Bondiola, salame milán, queso y manteca"],
+          ["Tostada y huevo revuelto", 3600],
+          ["Tostada, queso, panceta y huevo", 3600],
+          ["Budín con nueces", 1500, "2 rodajas"],
+          ["Pionono", 1500, "Con dulce de leche y merengue"],
+          "Para untar, en cazuela",
+          ["Manteca", 1500],
+          ["Dulce", 1500, "De durazno, de frutilla o dulce de leche"],
+          ["Queso untable light", 1700],
+          ["Miel", 1500]
+        ]
+      },
+      {
+        id: "tostados", nombre: "Tostados y sándwiches", titulo: ["Tostados", "y sándwiches"], color: "blanco", foto: "tostado",
+        nota: "Los lomitos y las milanesas al pan están en Comidas.",
+        productos: [
+          ["Tostados", 8100],
+          ["Sándwich de miga", 6500],
+          ["Sándwich de miga de verdura o palmito", 7800],
+          ["Sándwich de mortadela, salame milán o jamón cocido", 8100, "Con lechuga, tomate y queso"],
+          ["Sándwich de jamón crudo o bondiola", 8500, "Con lechuga, tomate y queso"]
         ]
       }
     ]
   },
   {
-    id: "comidas", nombre: "Comidas", corto: "Comidas", color: "negro", foto: "hamburguesa",
-    texto: "Pizzas, lomos y picadas",
+    id: "comidas", nombre: "Comidas", color: "negro", foto: "hamburguesa",
+    texto: "Pizzas, lomitos, pastas",
     secciones: [
       {
-        id: "picar", nombre: "Picadas y entradas", titulo: ["Picadas", "y entradas"], color: "negro", foto: "picada",
-        nota: "Las picadas salen con pan casero.",
+        /* Sin foto: a la derecha muestra el precio del primer producto */
+        id: "menu", nombre: "Menú del día y promo", titulo: ["Menú del día", "y promo"], color: "rojo", bajada: "Plato, bebida y postre",
+        nota: "Preguntá cuál es el menú de hoy.",
         productos: [
-          ["Picada Venecia para dos", 32900, "Jamón crudo, salame serrano, bondiola, quesos de la zona, aceitunas, tomates secos y escabeche", "c"],
-          ["Picada Venecia para cuatro", 54900, "La misma selección, con papas fritas y dos dips", "c"],
-          ["Tabla de quesos", 28900, "Cuatro quesos, nueces, miel y frutas", "vc"],
-          ["Cicchetti", 14900, "Seis bocados sobre pan tostado, como en los bares de Venecia: crudo y oliva, queso azul y nuez, tomate y albahaca", "c"],
-          ["Papas fritas", 9500, "Porción para dos", "vc"],
-          ["Papas con cheddar y panceta", 14500, "Con verdeo", "c"],
-          ["Papas Venecia", 15500, "Con cuatro quesos gratinados y ciboulette", "vc"],
-          ["Bastones de muzzarella", 11900, "Ocho unidades, con salsa de tomate", "vc"],
-          ["Rabas", 21900, "Con limón y alioli", "c"],
-          ["Provoleta", 12900, "Con orégano, tomate y aceite de oliva", "vc"],
-          ["Empanada", 2900, "De carne cortada a cuchillo, jamón y queso, o verdura"]
+          ["Menú del día", 21900, "Plato principal, bebida y postre", "p"],
+          ["Pizza mozzarella y cerveza de 1 litro", 21300, "Promo", "p"]
         ]
       },
       {
         id: "pizzas", nombre: "Pizzas", titulo: ["Pizzas"], color: "negro", foto: "pizza", tamanos: ["Media", "Entera"],
-        nota: "A la piedra. La entera tiene ocho porciones y se puede pedir de dos gustos.",
+        nota: "Elegí la masa: media masa, gruesita, o a la piedra, finita. Para llevar, pueden ser cocidas o crudas.",
         productos: [
-          ["Muzzarella", [12500, 20900], "Salsa de tomate, muzzarella, orégano y aceitunas", "vc"],
-          ["Especial", [14200, 23900], "Muzzarella, jamón cocido y morrones", "c"],
-          ["Napolitana", [14200, 23900], "Muzzarella, tomate en rodajas, ajo y albahaca", "vc"],
-          ["Fugazzeta", [14200, 23900], "Muzzarella y cebolla dorada", "vc"],
-          ["Calabresa", [15500, 25900], "Muzzarella y longaniza calabresa", "c"],
-          ["Cuatro quesos", [16900, 28500], "Muzzarella, provolone, azul y parmesano", "vc"],
-          ["Rúcula y crudo", [17900, 30500], "Muzzarella, jamón crudo, rúcula y parmesano", "c"],
-          ["Palmitos", [17500, 29500], "Muzzarella, jamón, palmitos y salsa golf", "c"],
-          ["Capresse", [16500, 27900], "Muzzarella fresca, tomates asados y pesto", "vc"],
-          ["Venecia", [18900, 32500], "Muzzarella, tomates secos, aceitunas negras, crudo y queso de cabra", "c"]
+          ["Mozzarella", [8300, 15000], "", "v"],
+          ["Especial", [9900, 18000], "Mozzarella y jamón"],
+          ["Especial con morrón", [15200, 27700], "Mozzarella, jamón y morrón"],
+          ["Morrón", [13600, 24600], "Mozzarella y morrón", "v"],
+          ["Huevo", [11600, 21000], "Mozzarella y huevo", "v"],
+          ["Panceta", [13600, 24600], "Mozzarella y panceta"],
+          ["Fugazzeta", [10200, 18500], "Mozzarella y cebolla", "v"],
+          ["Palmito", [16600, 30200], "Mozzarella y palmito", "v"],
+          ["Champiñón", [16900, 30800], "Mozzarella y champiñón", "v"],
+          ["Salchicha", [10200, 18500], "Mozzarella y salchicha"],
+          ["Ananá", [12800, 23300], "Mozzarella y ananá", "v"],
+          ["Choclo", [9300, 16800], "Mozzarella y choclo", "v"],
+          ["Crespón", [10200, 18500], "Mozzarella y salame crespón"],
+          ["Bondiola", [10200, 18500], "Mozzarella y bondiola"],
+          ["Napolitana", [10200, 18500], "Mozzarella, jamón y tomate"],
+          ["Jamón crudo", [13900, 25200], "Mozzarella y jamón crudo"],
+          ["Atún", [11500, 20900], "Mozzarella y atún"],
+          ["Roquefort", [12300, 21000], "Mozzarella y roquefort", "v"],
+          ["Roquefort y nuez", [12300, 22400], "Mozzarella, roquefort y nuez", "v"],
+          ["Rúcula", [10700, 19400], "Mozzarella, rúcula, jamón crudo y queso parmesano"],
+          ["Californiana", [13600, 24600], "Mozzarella, huevo a la plancha y panceta"],
+          "Pizzas especiales",
+          ["Venecia", [14500, 26300], "Mozzarella, salsa de champiñón, panceta ahumada y morrón"],
+          ["Alemana", [13600, 24600], "Mozzarella, chucrut, salchicha y mostaza"],
+          ["Cazuela de mariscos", ["consultar", 30800], "Mozzarella, calamar, langostino, pulpo y mejillón"],
+          ["Anchoas sueltas", 3500, "Un sobre de 3 unidades"]
         ]
       },
       {
-        id: "lomos", nombre: "Lomos", titulo: ["Lomos"], color: "negro", foto: "lomo",
-        nota: "Todos salen con papas fritas.",
+        id: "lomitos", nombre: "Lomitos y milanesas al pan", titulo: ["Lomitos", "y milanesas"], color: "negro", foto: "lomo",
+        nota: "Los tostados y los sándwiches fríos están en Desayunos.",
         productos: [
-          ["Lomo simple", 17900, "Bife de lomo, lechuga, tomate y mayonesa casera"],
-          ["Lomo completo", 21500, "Bife de lomo, jamón, queso, huevo, lechuga, tomate y mayonesa casera"],
-          ["Lomo Venecia", 24900, "Bife de lomo, provolone, cebolla caramelizada, rúcula y tomates secos"],
-          ["Lomo al queso azul", 23900, "Bife de lomo, queso azul, nueces y rúcula"],
-          ["Lomo de pollo", 18900, "Pechuga grillada, queso, lechuga, tomate y mayonesa de hierbas"],
-          ["Lomo vegetariano", 17900, "Berenjena y zucchini grillados, queso, huevo y pesto", "v"],
-          ["Lomo para compartir", 38900, "El completo en pan de 40 centímetros, con papas dobles", "c"]
+          ["Lomito de carne completo", 15000],
+          ["Lomito de pollo completo", 14200],
+          ["Sándwich de milanesa de carne completo", 16000],
+          ["Sándwich de milanesa de pollo completo", 14600]
         ]
       },
       {
-        id: "hamburguesas", nombre: "Hamburguesas", titulo: ["Hamburguesas"], color: "negro", foto: "hamburguesa",
-        nota: "Medallón casero de 150 gramos. Salen con papas fritas.",
-        productos: [
-          ["Simple", 14900, "Medallón, queso, lechuga y tomate"],
-          ["Doble cheddar", 18900, "Dos medallones, doble cheddar y salsa de la casa"],
-          ["Completa", 17900, "Medallón, jamón, queso, huevo, lechuga y tomate"],
-          ["De panceta", 18500, "Medallón, cheddar, panceta crocante y barbacoa"],
-          ["Azul", 18900, "Medallón, queso azul, cebolla caramelizada y rúcula"],
-          ["Venecia", 20900, "Dos medallones, provolone, tomates secos, rúcula y alioli"],
-          ["De pollo crispy", 16900, "Pechuga rebozada, lechuga, pepinillos y mayonesa de lima"],
-          ["De lentejas", 15500, "Medallón de lentejas, queso, palta y tomate", "v"]
-        ]
-      },
-      {
-        id: "milanesas", nombre: "Milanesas", titulo: ["Milanesas"], color: "negro", foto: "milanesa",
-        nota: "De ternera o de pollo. Con papas fritas, puré o ensalada.",
-        productos: [
-          ["Milanesa clásica", 17900, "Con limón"],
-          ["Napolitana", 20900, "Salsa de tomate, jamón, muzzarella y orégano"],
-          ["A caballo", 20500, "Con dos huevos fritos"],
-          ["Fugazzeta", 20900, "Muzzarella y cebolla dorada"],
-          ["Cuatro quesos", 22900, "Gratinada con muzzarella, provolone, azul y parmesano"],
-          ["Venecia", 23900, "Crudo, rúcula, parmesano y tomates secos"],
-          ["De berenjena", 15900, "Napolitana, con salsa de tomate y muzzarella", "v"],
-          ["Para compartir", 39900, "Napolitana de 600 gramos con papas fritas dobles", "c"]
-        ]
-      },
-      {
-        id: "ensaladas", nombre: "Ensaladas", titulo: ["Ensaladas"], color: "negro", foto: "ensalada",
-        nota: "El aderezo se sirve aparte.",
-        productos: [
-          ["César", 15900, "Pollo grillado, lechuga, parmesano, pan tostado y aderezo césar"],
-          ["Capresse", 13900, "Tomate, muzzarella fresca, albahaca y oliva", "v"],
-          ["Venecia", 16900, "Rúcula, jamón crudo, pera, nueces y queso azul"],
-          ["Mediterránea", 14500, "Hojas verdes, aceitunas negras, tomate, pepino y queso de cabra", "v"],
-          ["De la huerta", 11900, "Cinco vegetales de estación y huevo", "v"]
-        ]
-      },
-      {
-        id: "chicos", nombre: "Para los chicos", titulo: ["Para", "los chicos"], color: "blanco", foto: "frutilla",
-        nota: "Hasta 12 años. Incluyen jugo o agua, y una bocha de helado.",
-        productos: [
-          ["Milanesa con puré", 12900, "De ternera o de pollo, en porción chica"],
-          ["Hamburguesa con papas", 11900, "Medallón, queso y papas fritas"],
-          ["Nuggets de pollo", 11900, "Seis unidades, con papas fritas o puré"],
-          ["Pizzeta de muzzarella", 9900, "Individual", "v"],
-          ["Fideos con manteca", 9500, "O con salsa de tomate", "v"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "postres", nombre: "Postres", corto: "Postres", color: "amarillo", foto: "copa",
-    texto: "Tortas, copas y helados",
-    secciones: [
-      {
-        id: "tortas", nombre: "Tortas", titulo: ["Tortas"], color: "blanco", foto: "cheesecake",
-        nota: "Por porción. Consultá cuáles hay hoy.",
-        productos: [
-          ["Cheesecake de frutos rojos", 8900, "Horneado, con salsa casera", "v"],
-          ["Tarta de limón y merengue", 8500, "Masa dulce, crema de limón y merengue italiano", "v"],
-          ["Chocotorta", 7900, "Galletitas de chocolate, dulce de leche y queso crema", "v"],
-          ["Torta de chocolate", 8900, "Húmeda, con relleno de dulce de leche", "v"],
-          ["Selva negra", 9200, "Bizcochuelo de cacao, crema y cerezas", "v"],
-          ["Torta de manzana", 7500, "Tibia, con canela", "v"],
-          ["Pionono de dulce de leche", 6900, "Con coco y nueces", "v"],
-          ["Torta de ricota", 7500, "Con un toque de naranja", "v"]
-        ]
-      },
-      {
-        id: "dulces", nombre: "Postres de la casa", titulo: ["Postres", "de la casa"], color: "blanco", foto: "tiramisu",
+        id: "hamburguesas", nombre: "Hamburguesas y panchos", titulo: ["Hamburguesas", "y panchos"], color: "negro", foto: "hamburguesa",
         nota: "",
         productos: [
-          ["Tiramisú", 8900, "Vainillas embebidas en café, mascarpone y cacao", "v"],
-          ["Flan casero", 6900, "Con dulce de leche y crema", "v"],
-          ["Panqueques de dulce de leche", 8500, "Dos unidades, flameados al azúcar", "v"],
-          ["Volcán de chocolate", 9900, "Tibio, con helado de crema", "v"],
-          ["Panna cotta", 7900, "Con salsa de frutos rojos"],
-          ["Peras al vino tinto", 7900, "Con crema apenas batida", "v"],
-          ["Queso y dulce", 6900, "De batata, de membrillo o de cayote con nueces", "v"],
-          ["Ensalada de frutas", 5900, "De estación", "v"]
+          ["Hamburguesa de carne completa", 14600, "Grande"],
+          ["Hamburguesa de pollo completa", 14200, "Grande"],
+          ["Hamburguesa gigante Venecia", 56200, "Para 5 personas"],
+          ["Super pancho", 6700],
+          ["Super pancho con chucrut", 8100]
         ]
       },
       {
-        id: "copas", nombre: "Copas heladas", titulo: ["Copas", "heladas"], color: "amarillo", foto: "copa",
-        nota: "Tres bochas de helado, a elección.",
+        id: "alplato", nombre: "Al plato", titulo: ["Al plato"], color: "negro", foto: "milanesa",
+        nota: "",
         productos: [
-          ["Copa Venecia", 10900, "Crema, frutos rojos, merengue y crema batida", "v"],
-          ["Copa de chocolate", 10500, "Chocolate, brownie, salsa tibia y nueces", "v"],
-          ["Dulce de leche con banana", 9900, "Con salsa de caramelo y almendras", "v"],
-          ["Affogato", 7900, "Helado de crema con un expreso caliente encima", "v"],
-          ["Don Pedro", 9500, "Helado de crema, whisky y nueces", "v"],
-          ["Bochas de helado", 6900, "Dos gustos, en copa", "v"]
+          ["Milanesa de carne completa", 18100],
+          ["Milanesa de pollo completa", 17000],
+          ["Milanesa napolitana completa", 19400],
+          ["Costeleta de carne completa", 21000],
+          ["Costeleta de cerdo completa", 20500],
+          ["Muslo con champiñón", 22700, "Con guarnición"],
+          ["Patitas de pollo rebozadas", 13200, "Porción"],
+          ["Lomito de carne completo", 19000],
+          ["Lomito de pollo completo", 17000],
+          ["Hamburguesa de carne completa", 17000],
+          ["Hamburguesa de pollo completa", 16200]
+        ]
+      },
+      {
+        id: "pastas", nombre: "Pastas", titulo: ["Pastas"], color: "negro", foto: "pastas",
+        nota: "Caseras y con la salsa incluida: bolognesa, tomate con pollo, tomate con champiñón, blanca primavera, blanca primavera con champiñón o crema de leche.",
+        productos: [
+          ["Ravioles de pollo", 16700, "Con salsa"],
+          ["Ravioles de ricota", 16700, "Con salsa"],
+          ["Ñoquis", 16700, "Con salsa"],
+          ["Tallarines", 16700, "Con salsa"],
+          ["Canelones", 16700, "Con salsa"]
+        ]
+      },
+      {
+        id: "picadas", nombre: "Picadas y empanadas", titulo: ["Picadas", "y empanadas"], color: "negro", foto: "picada",
+        nota: "",
+        productos: [
+          ["Picada", 14600],
+          ["Copetín", 4600, "Palitos, maní, papas y aceitunas"],
+          ["Empanada de carne", 2000],
+          ["Empanada de jamón y queso", 1800],
+          ["Empanada de choclo", "consultar"]
+        ]
+      },
+      {
+        id: "guarniciones", nombre: "Papas y guarniciones", titulo: ["Papas", "y guarniciones"], color: "negro", foto: "papas",
+        nota: "",
+        productos: [
+          ["Papas fritas", 9900, "Porción", "v"],
+          ["Papas cheddar", 14600],
+          ["Puré de papa", 5300, "", "v"],
+          ["Ensalada", 4600, "Lechuga y tomate", "v"],
+          ["Huevo frito", 2600, "", "v"]
         ]
       }
     ]
   },
   {
-    id: "bebidas", nombre: "Bebidas", corto: "Bebidas", color: "rojo", foto: "trago",
-    texto: "Licuados, tragos y cervezas",
+    id: "postres", nombre: "Postres", color: "amarillo", foto: "copa",
+    texto: "Helados y flan",
+    secciones: [
+      {
+        id: "helados", nombre: "Helados", titulo: ["Helados"], color: "amarillo", foto: "copa",
+        nota: "",
+        productos: [
+          ["Capellina completa", 8100, "3 bochas de helado y frutas"],
+          ["Helado de 1 bocha", 4000, "Chocolate, vainilla, dulce de leche o frutilla"]
+        ]
+      },
+      {
+        id: "dulces", nombre: "Flan y frutas", titulo: ["Flan", "y frutas"], color: "blanco", foto: "flan",
+        nota: "",
+        productos: [
+          ["Flan", 5900, "Con dulce de leche, crema o mixto"],
+          ["Frutilla con crema", 9800],
+          ["Durazno", 6400, "Con dulce de leche, crema o mixto"],
+          ["Cóctel de frutas", 6400, "Con dulce de leche"],
+          ["Porción de crema o dulce de leche", 3500]
+        ]
+      }
+    ]
+  },
+  {
+    id: "bebidas", nombre: "Bebidas", color: "rojo", foto: "trago",
+    texto: "Licuados y tragos",
     secciones: [
       {
         id: "licuados", nombre: "Licuados y jugos", titulo: ["Licuados", "y jugos"], color: "negro", foto: "licuado",
-        nota: "Los licuados pueden ser con agua, leche o leche vegetal.",
-        productos: [
-          ["Licuado de una fruta", 7200, "Banana, frutilla, durazno, ananá o melón", "v"],
-          ["Licuado de dos frutas", 7900, "Combinación a elección", "v"],
-          ["Batido de frutilla y crema", 8900, "Helado de frutilla, leche y crema batida", "v"],
-          ["Batido de dulce de leche", 8900, "Helado de dulce de leche, leche y crema batida", "v"],
-          ["Batido de chocolate", 8900, "Helado de chocolate, leche y galletitas", "v"],
-          ["Exprimido de naranja", 6500, "Hecho en el momento", "v"],
-          ["Jugo verde", 7500, "Manzana, pepino, limón, menta y jengibre", "v"]
-        ]
-      },
-      {
-        id: "sinalcohol", nombre: "Limonadas y sin alcohol", titulo: ["Limonadas", "y sin alcohol"], color: "negro", foto: "limonada",
         nota: "",
         productos: [
-          ["Limonada con menta y jengibre", 6500, "Vaso", "v"],
-          ["Jarra de limonada", 13500, "Un litro. Clásica, con menta y jengibre o de frutos rojos", "vc"],
-          ["Té frío de durazno", 5900, "Casero", "v"],
-          ["Agua mineral", 3500, "Con o sin gas", "v"],
-          ["Agua saborizada", 3900, "Pomelo, naranja o manzana", "v"],
-          ["Gaseosa", 3900, "Línea completa", "v"],
-          ["Tónica con pomelo", 4900, "Con hielo y romero", "v"],
-          ["Cerveza sin alcohol", 5900, "Porrón", "v"]
+          ["Licuado con leche", 6400, "Durazno, frutilla, ananá, banana o cóctel de frutas"],
+          ["Licuado con agua", 5900, "Durazno, frutilla, ananá, banana o cóctel de frutas"],
+          ["Jugo de naranja exprimido", 6400],
+          ["Jugo de fruta", 4500, "Naranja, manzana, durazno o multifruta"],
+          ["Refresco float sin alcohol", 8100, "Cola, naranja o lima limón, con helado y crema"],
+          ["Refresco float con alcohol", 8400, "Cola, naranja o lima limón, con helado y crema"]
         ]
       },
       {
-        id: "tragos", nombre: "Tragos", titulo: ["Tragos"], color: "rojo", foto: "trago",
-        nota: "También hay versiones sin alcohol del mojito y del daiquiri.",
+        id: "sinalcohol", nombre: "Limonada y gaseosas", titulo: ["Limonada", "y gaseosas"], color: "negro", foto: "limonada",
+        nota: "",
         productos: [
-          ["Spritz veneciano", 10500, "Aperitivo de naranja, espumante, soda y rodaja de naranja"],
-          ["Bellini", 9900, "Espumante y durazno, el clásico nacido en Venecia"],
-          ["Vermut con soda", 7900, "Rosso, con naranja y aceitunas"],
-          ["Fernet con cola", 8500, ""],
-          ["Gin tonic", 10500, "Clásico, de frutos rojos o de pepino"],
-          ["Campari con naranja", 8900, "Con jugo exprimido"],
-          ["Negroni", 10900, "Gin, Campari y vermut rosso"],
-          ["Mojito", 9900, "Ron, lima, menta y soda"],
-          ["Daiquiri de frutilla", 9900, "Ron y frutillas frescas"],
-          ["Caipiriña", 9500, "Cachaza, lima y azúcar"],
-          ["Café irlandés", 9900, "Whisky, café y crema"]
+          ["Limonada", 4600],
+          ["Agua mineral", 3700, "Con o sin gas"],
+          ["Agua saborizada", 4500, "Naranja, manzana, pera o pomelo"],
+          ["H2O Citrus", 4500],
+          ["Coca-Cola", 4500, "500 cc"],
+          ["Coca-Cola 0", 4500, "500 cc"],
+          ["Fanta", 4500, "500 cc"],
+          ["Sprite", 4500, "500 cc"],
+          ["Cerveza Corona sin alcohol", 5200, "330 ml"]
         ]
       },
       {
-        id: "cervezas", nombre: "Cervezas", titulo: ["Cervezas"], color: "negro", foto: "cerveza", tamanos: ["Pinta", "Jarra"],
-        nota: "La pinta es de medio litro y la jarra, de un litro y medio.",
+        id: "cervezas", nombre: "Cervezas", titulo: ["Cervezas"], color: "negro", foto: "cerveza", tamanos: ["Lata", "1 litro"],
+        nota: "La lata es de 500 cc.",
         productos: [
-          ["Rubia", [6500, 17500], "Suave y refrescante"],
-          ["Roja", [6900, 18500], "Maltosa, de amargor medio"],
-          ["Negra", [6900, 18500], "Con notas de café y cacao"],
-          ["IPA", [7500, 19900], "Cítrica, de amargor marcado"],
-          ["De trigo", [6900, 18500], "Turbia, con un toque de naranja"],
-          ["Radler", [6900, 18500], "Rubia con limonada"]
+          ["Córdoba", [6400, 8900]],
+          ["Brahma", [6700, 9800]],
+          ["Quilmes", [null, 9800]],
+          ["Quilmes Negra", [7700, null]],
+          ["Imperial Rubia", [null, 9900]],
+          ["Negra", [null, 10700]]
         ]
       },
       {
-        id: "vinos", nombre: "Vinos", titulo: ["Vinos"], color: "blanco", foto: "vino", tamanos: ["Copa", "Botella"],
-        nota: "Consultá las etiquetas disponibles.",
+        id: "vinos", nombre: "Vinos", titulo: ["Vinos"], color: "blanco", foto: "vino", tamanos: ["3/8", "3/4"],
+        nota: "",
         productos: [
-          ["Malbec", [6500, 24900], "Mendoza"],
-          ["Cabernet sauvignon", [6500, 24900], "Mendoza"],
-          ["Tinto de Calamuchita", [7500, 28900], "Bodega de la zona"],
-          ["Torrontés", [6200, 22900], "Salta"],
-          ["Rosado de malbec", [6200, 22900], "Servido bien frío"],
-          ["Espumante extra brut", [6900, 26900], ""]
+          ["Tinto de la casa", [11200, 12300]],
+          ["Blanco de la casa", [11200, 12300]],
+          ["Tinto Elemento", [null, 15000]],
+          ["Tinto Dadá", [null, 15000]]
+        ]
+      },
+      {
+        id: "tragos", nombre: "Tragos y aperitivos", titulo: ["Tragos", "y aperitivos"], color: "rojo", foto: "trago",
+        nota: "",
+        productos: [
+          "Tragos preparados",
+          ["Caipirinha", 7500, "Vodka y fruta"],
+          ["Daiquiri", 7500, "Vodka, fruta y jugo de limón"],
+          ["Margarita", 7500, "Tequila, licor de naranja y jugo de limón"],
+          ["Chi-chi", 7500, "Vodka, piña colada, granadina y jugo de limón"],
+          ["Bandera Francesa", 7500, "Blue curaçao, piña colada y granadina"],
+          ["La Máscara", 7500, "Licor de menta, Tía María y piña colada"],
+          ["Orgasmo", 7500, "Vodka, piña colada, jugo de durazno y granadina"],
+          ["Destornillador", 7500, "Vodka y jugo de naranja"],
+          ["Kriptonita", 7500, "Vodka, piña colada y licor de menta"],
+          "Bebidas simples",
+          ["Fernet Branca", 7100],
+          ["Gancia", 3700],
+          ["Cinzano", 3700],
+          ["Whisky Criadores", 4500],
+          ["Whisky Blenders", 5700],
+          ["Whisky Caballito Blanco", 6400],
+          ["Tía María", 3700],
+          ["Coñac reserva San Juan", 4500],
+          ["Caña Legui", 3700],
+          ["Licor de menta", 3700],
+          ["Piña colada", 3700],
+          ["Vodka", 3700],
+          ["Ron", 3700]
         ]
       }
     ]
@@ -309,4 +341,7 @@ const CARTA = [
 ];
 
 /* Búsquedas sugeridas: son palabras que encuentran productos de la carta. */
-const ANTOJOS = ["Dulce de leche", "Chocolate", "Frutilla", "Tostado", "Cheddar", "Jamón crudo", "Palta", "Helado"];
+const ANTOJOS = ["Dulce de leche", "Frutilla", "Medialuna", "Milanesa", "Jamón crudo", "Champiñón", "Helado", "Naranja"];
+
+/* Otras maneras de buscar lo mismo: si el producto tiene la palabra de la izquierda, también aparece con las de la derecha. */
+const TAMBIEN = { mozzarella: "muzzarella muza muzza mozza", cappuccino: "capuchino", medialuna: "media luna factura", lomito: "lomo", champinon: "hongos", yogur: "yogurt", "coca cola": "gaseosa", fanta: "gaseosa", sprite: "gaseosa", roquefort: "queso azul", costeleta: "chuleta", hamburguesa: "burger", bizcocho: "criollo" };
